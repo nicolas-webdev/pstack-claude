@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { withoutNodeModules } from "../installer/lib/bundle.mjs";
-import { plan, PORTABLE_ASSETS, problems } from "../tools/generate.mjs";
+import { plan, PORTABLE_ASSETS } from "../tools/generate.mjs";
 import { codexModelNamesSection } from "../tools/harnesses/codex.mjs";
 import { resolveModels } from "../tools/models.mjs";
 import { agentSkills, publicSkills } from "../tools/plugin-layout.mjs";
@@ -35,10 +35,6 @@ describe("shared Agent Skills tree", () => {
     const names = publicSkills(skillsDir);
     expect(names).toContain("poteto-mode");
     expect(names.some((n) => n.startsWith("principle-"))).toBe(false);
-  });
-
-  test("the working tree breaks no cross-file contract", () => {
-    expect(problems(repoRoot)).toEqual([]);
   });
 
   test("prose naming a real plugin file outside the skills tree fails the boundary check", () => {

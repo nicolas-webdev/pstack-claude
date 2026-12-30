@@ -65,7 +65,7 @@ jobs:
           esac
       - name: Tool and invariant fixture tests
         if: ${{ !cancelled() && steps.install-pi.outcome == 'success' }}
-        run: bun test tests/*.test.mjs
+        run: bun test --parallel=3 tests/*.test.mjs
 
   pi-tests:
     name: Pi extension tests
@@ -88,7 +88,7 @@ jobs:
         run: bun install --frozen-lockfile
         working-directory: plugins
       - name: Run Pi extension test suite
-        run: bun test tests/pi/
+        run: bun test --parallel=3 tests/pi/
 
   windows-hooks:
     name: Windows session hooks
